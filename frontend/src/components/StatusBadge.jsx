@@ -18,7 +18,7 @@ export default function StatusBadge({ baseUrl }) {
     const checkStatus = async () => {
       const startTime = performance.now();
       try {
-        const rawBaseUrl = baseUrl || import.meta.env.VITE_API_URL || 'http://localhost:3000';
+        const rawBaseUrl = baseUrl || import.meta.env.VITE_API_URL || 'https://calendar-api-d7a8.onrender.com';
         const pingUrl = `${rawBaseUrl.replace(/\/$/, '')}/health`;
         const res = await fetch(pingUrl, { cache: 'no-store' });
         const health = res.ok ? await res.json() : null;

@@ -13,7 +13,7 @@ const ENDPOINTS = [
 ];
 
 export default function HomePage() {
-  const [baseUrl] = useState(import.meta.env.VITE_API_URL || 'http://localhost:3000');
+  const [baseUrl] = useState(import.meta.env.VITE_API_URL || 'https://calendar-api-d7a8.onrender.com');
   const [demoRegion, setDemoRegion] = useState('KA');
   const [demoResponse, setDemoResponse] = useState(null);
   const [demoLoading, setDemoLoading] = useState(false);

@@ -3,7 +3,7 @@ import { Activity, Server } from 'lucide-react';
 import StatusBadge from '../components/StatusBadge';
 
 export default function StatusPage() {
-  const [baseUrl] = useState(import.meta.env.VITE_API_URL || 'http://localhost:3000');
+  const [baseUrl] = useState(import.meta.env.VITE_API_URL || 'https://calendar-api-d7a8.onrender.com');
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">

@@ -7,7 +7,7 @@ import CalendarGrid from '../components/CalendarGrid';
 import StatusBadge from '../components/StatusBadge';
 
 export default function PlaygroundPage() {
-  const [baseUrl, setBaseUrl] = useState(import.meta.env.VITE_API_URL || 'http://localhost:3000');
+  const [baseUrl, setBaseUrl] = useState(import.meta.env.VITE_API_URL || 'https://calendar-api-d7a8.onrender.com');
   const [endpoint, setEndpoint] = useState('holidays');
   
   const [year, setYear] = useState('2026');

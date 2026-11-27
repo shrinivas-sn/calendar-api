@@ -61,7 +61,11 @@ export default function DocsPage() {
 
         {/* Documentation Content */}
         <div className="lg:col-span-9 flex flex-col gap-6 sm:gap-8 docs-card p-4 sm:p-6">
-          
+          <div className="border-b border-slate-800/80 pb-4">
+            <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-100 mb-2">API Documentation</h1>
+            <p className="text-slate-400 text-sm">REST endpoint reference, response schemas, and error handling for the India Calendar API.</p>
+          </div>
+
           {/* Section: Overview */}
           <section id="overview" className="scroll-mt-24">
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-100 mb-4">API Overview</h2>

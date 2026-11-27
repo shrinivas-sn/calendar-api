@@ -33,14 +33,20 @@ try {
     {
       route: '/',
       file: path.join(distDir, 'index.html'),
-      title: 'India Calendar API — Free Keyless Indian Public Holidays REST API',
-      description: 'A free, open-source Indian Holiday Calendar REST API. Query Central & 36 State/UT gazetted holidays, check dates, and automate HRMS leave calendars without API keys.'
+      title: 'India Calendar API — Free Indian Holidays REST API',
+      description: 'Free, open-source Indian Holiday Calendar REST API for Central and 36 State/UT gazetted holidays, date checks, and HRMS leave automation.'
     },
     {
       route: '/docs',
       file: path.join(distDir, 'docs', 'index.html'),
       title: 'API Documentation & Endpoints — India Calendar API',
       description: 'Comprehensive developer reference for all 5 Indian Calendar REST endpoints, state filters, range queries, and JSON response models.'
+    },
+    {
+      route: '/playground',
+      file: path.join(distDir, 'playground', 'index.html'),
+      title: 'Interactive API Playground — India Calendar API',
+      description: 'Test Indian holiday API queries live in your browser across Central and 36 State/UT calendars with instant cURL and code snippets.'
     },
     {
       route: '/guides',
@@ -56,11 +62,34 @@ try {
     }
   ];
 
+  const guideSeo = {
+    'gazetted-vs-restricted-holidays': {
+      title: 'Gazetted vs Restricted Holidays in India — Calendar API',
+      description: 'Central and State Gazetted holidays vs optional Restricted holidays under the Negotiable Instruments Act 1881 and DoPT orders.'
+    },
+    'hrms-payroll-leave-automation': {
+      title: 'HRMS Leave & Payroll Holiday Automation — Calendar API',
+      description: 'Architect automated holiday syncing, shift scheduling, sandwich leave rule handling, and multi-state compliance using the Calendar API.'
+    },
+    'quickstart-integration-recipes': {
+      title: 'Calendar API Recipes: Node.js, Python & Go — India API',
+      description: 'Copy-pasteable code snippets for fetching Indian state holidays, querying date ranges, checking holiday status, and handling timeouts.'
+    },
+    'rbi-bank-holidays-and-saturday-rules': {
+      title: 'RBI Bank Holidays & 2nd/4th Saturday Rules — Calendar API',
+      description: 'How banking closures, Section 25 NI Act declarations, and 2nd/4th Saturday rules work in India, with settlement date calculation code.'
+    },
+    'google-calendar-ical-sync-state-holidays': {
+      title: 'Sync State Holidays to Google Calendar & iCal — India API',
+      description: 'Why default Google Calendar holiday feeds miss regional Indian state holidays, and how to generate dynamic RFC 5545 iCalendar feeds.'
+    }
+  };
+
   const guidePages = CALENDAR_GUIDES.map((g) => ({
     route: `/guides/${g.id}`,
     file: path.join(distDir, 'guides', g.id, 'index.html'),
-    title: `${g.title} — India Calendar API`,
-    description: g.summary
+    title: guideSeo[g.id]?.title || `${g.title} — India Calendar API`,
+    description: guideSeo[g.id]?.description || g.summary
   }));
 
   const allPages = [...mainPages, ...guidePages];
@@ -83,7 +112,9 @@ try {
       .replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${escapeXml(canonical)}" />`)
       .replace(/<meta property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${escapeXml(canonical)}" />`)
       .replace(/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${escapeXml(page.title)}" />`)
-      .replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${escapeXml(page.description)}" />`);
+      .replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${escapeXml(page.description)}" />`)
+      .replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${escapeXml(page.title)}" />`)
+      .replace(/<meta name="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${escapeXml(page.description)}" />`);
 
     await fs.mkdir(path.dirname(page.file), { recursive: true });
     await fs.writeFile(page.file, html, 'utf8');
