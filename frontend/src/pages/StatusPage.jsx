@@ -48,6 +48,7 @@ export default function StatusPage() {
             ['Data storage', 'JSON files in the public GitHub repository, no database'],
             ['Data source', 'india.gov.in holiday calendar'],
             ['Data refresh', 'Checked automatically on the 1st of every month'],
+            ['Portal updated', 'Last updated: 01 Dec 2026'],
           ].map(([label, value], i, rows) => (
             <div
               key={label}

@@ -83,7 +83,7 @@ export default function GuidesPage() {
                 <Clock size={12} />
                 {selectedGuide.readTime}
               </span>
-              <span className="text-xs text-slate-500">Updated {selectedGuide.date}</span>
+              <span className="text-xs text-slate-500">Updated {selectedGuide.date} · Last updated: 01 Dec 2026</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white leading-normal mb-3">
               {selectedGuide.title}

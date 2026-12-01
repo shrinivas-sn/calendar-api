@@ -8,6 +8,7 @@
     "build": "vite build && node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
+    "test": "node --test scripts/*.test.mjs",
     "verify:seo": "node scripts/verify-seo.mjs --dist dist"
   },
   "dependencies": {

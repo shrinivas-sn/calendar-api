@@ -89,6 +89,14 @@ export default function DocsPage() {
             <div className="bg-black/60 border border-slate-800 rounded-xl p-3 sm:p-4 font-mono text-sm text-slate-100 font-bold break-all select-all">
               https://calendar-api-d7a8.onrender.com
             </div>
+            <p className="text-slate-400 text-xs mt-3">
+              Machine-readable specs:{' '}
+              <a href="/openapi.json" className="text-saffron-400 hover:underline font-mono">openapi.json</a>
+              {' · '}
+              <a href="/llms.txt" className="text-saffron-400 hover:underline font-mono">llms.txt</a>
+              {' · '}
+              <a href="/llms-full.txt" className="text-saffron-400 hover:underline font-mono">llms-full.txt</a>
+            </p>
           </section>
 
           {/* Section: API Endpoints Reference Group */}
