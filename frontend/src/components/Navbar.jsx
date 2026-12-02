@@ -59,6 +59,7 @@ export default function Navbar() {
     { to: "/playground", label: "Playground" },
     { to: "/docs", label: "Docs" },
     { to: "/guides", label: "Guides" },
+    { to: "/about", label: "About" },
     { to: "/status", label: "Status" }
   ];
 
