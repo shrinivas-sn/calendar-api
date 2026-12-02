@@ -15,7 +15,7 @@ module.exports = [
   { name: "Himachal Pradesh", alias: "himachal-pradesh", code: "HP" },
   { name: "Jharkhand", alias: "jharkhand", code: "JH" },
   { name: "Karnataka", alias: "karnataka", code: "KA" },
-  { name: "Kerala", alias: "kerala", code: "KL" },
+  { name: "Kerala", alias: "keralam", code: "KL" },
   { name: "Madhya Pradesh", alias: "madhya-pradesh", code: "MP" },
   { name: "Maharashtra", alias: "maharashtra", code: "MH" },
   { name: "Manipur", alias: "manipur", code: "MN" },

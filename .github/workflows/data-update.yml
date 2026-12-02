@@ -14,7 +14,8 @@ name: data-update
 
 on:
   schedule:
-    - cron: '30 3 1 * *'  # 03:30 UTC (09:00 IST) on the 1st of every month
+    - cron: '19 4 1 * *'    # 04:19 UTC (09:49 IST) on the 1st of every month (off-peak minute)
+    - cron: '19 4 15 12 *'  # 04:19 UTC on Dec 15 to catch late-published next-year state calendars
   workflow_dispatch:
 
 permissions:
