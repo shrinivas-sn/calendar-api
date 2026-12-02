@@ -5,7 +5,11 @@
   "one_liner": "Free, open-source Indian Holiday Calendar REST API for Central & 36 State/UT gazetted holidays.",
   "category": "Calendar",
   "repo": "https://github.com/shrinivas-sn/calendar-api",
-  "source": { "name": null, "url": null, "license": null },
+  "source": {
+    "name": "National Portal of India — holiday calendars",
+    "url": "https://www.india.gov.in/calendar",
+    "license": null
+  },
   "not_provided": [],
   "stack": null,
   "deploy": {
