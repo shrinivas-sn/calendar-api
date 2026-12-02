@@ -6,17 +6,22 @@ import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { createServer, loadEnv } from 'vite';
 import {
+  buildAboutPageGraph,
   buildBreadcrumbListJsonLd,
   buildLlmsFullTxt,
   buildLlmsTxt,
   buildOpenApiSpec,
   buildTechArticleJsonLd,
+  buildWebApiGraph,
+  jsonLdScript,
   stripHtml,
 } from './geo.mjs';
 
 const projectDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(projectDir, 'dist');
 const manifest = JSON.parse(await fs.readFile(path.join(projectDir, '..', 'api.json'), 'utf8'));
+const identity = JSON.parse(await fs.readFile(path.join(projectDir, 'src', 'content', 'identity.json'), 'utf8'));
+const about = JSON.parse(await fs.readFile(path.join(projectDir, 'src', 'content', 'about.json'), 'utf8'));
 const buildDate = '2026-12-01';
 const fileEnv = loadEnv('production', projectDir, '');
 const productionHost = process.env.SITE_URL || fileEnv.SITE_URL || 
@@ -69,6 +74,13 @@ try {
       file: path.join(distDir, 'status', 'index.html'),
       title: 'Service Status & Latency Diagnostics — India Calendar API',
       description: 'Live service health, edge response times, uptime monitoring, and caching diagnostics for the India Calendar API.'
+    },
+    {
+      route: '/about',
+      file: path.join(distDir, 'about', 'index.html'),
+      aboutGraph: true,
+      title: `About ${identity.project.name} — why it exists and who built it`,
+      description: about.summary,
     }
   ];
 
@@ -107,6 +119,7 @@ try {
       siteName: manifest.name,
       siteUrl: siteUrl.origin,
       buildDate,
+      identity,
     }),
   }));
 
@@ -115,10 +128,12 @@ try {
     '/playground': 'Playground',
     '/guides': 'Guides',
     '/status': 'Status',
+    '/about': 'About',
   };
 
   const allPages = [...mainPages, ...guidePages];
   let docsBody = '';
+  let aboutBody = '';
   const guideBodies = [];
 
   for (const page of allPages) {
@@ -131,11 +146,15 @@ try {
     }
 
     if (page.route === '/docs') docsBody = stripHtml(body);
+    if (page.route === '/about') aboutBody = stripHtml(body);
     if (page.guide) guideBodies.push({ id: page.guide.id, title: page.guide.title, text: stripHtml(body) });
 
     const canonical = new URL(page.route === '/' ? '' : page.route, siteUrl).href;
     const includeWebApi = page.route === '/' || page.route === '/docs';
     const extraLd = [];
+    if (page.aboutGraph) {
+      extraLd.push(buildAboutPageGraph({ identity, about, title: page.title }));
+    }
     if (page.article) extraLd.push(page.article);
     const crumbLabel = page.breadcrumbLabel || breadcrumbLabels[page.route];
     if (crumbLabel) {
@@ -156,12 +175,15 @@ try {
     if (!includeWebApi) {
       html = html.replace(/[ \t]*<!--WEBAPI-LD-START-->[\s\S]*?<!--WEBAPI-LD-END-->\n?/, '');
     } else {
-      html = html.replace(/\s*<!--WEBAPI-LD-(?:START|END)-->/g, '');
+      html = html.replace(
+        /<!--WEBAPI-LD-START-->[\s\S]*?<!--WEBAPI-LD-END-->/,
+        `<!--WEBAPI-LD-START-->\n    ${jsonLdScript(buildWebApiGraph({ identity, manifest }))}\n    <!--WEBAPI-LD-END-->`
+      );
     }
 
     if (extraLd.length) {
       const ldScripts = extraLd
-        .map((obj) => `  <script type="application/ld+json">${JSON.stringify(obj)}</script>`)
+        .map((obj) => `  ${jsonLdScript(obj)}`)
         .join('\n');
       html = html.replace('</head>', `${ldScripts}\n  </head>`);
     }
@@ -208,7 +230,7 @@ try {
   // Generate GEO artifacts (llms.txt, llms-full.txt, openapi.json)
   await fs.writeFile(
     path.join(distDir, 'llms.txt'),
-    buildLlmsTxt({ manifest, guides: CALENDAR_GUIDES, portalUrl: siteUrl.origin }),
+    buildLlmsTxt({ manifest, guides: CALENDAR_GUIDES, portalUrl: siteUrl.origin, identity }),
     'utf8'
   );
   await fs.writeFile(
@@ -219,12 +241,14 @@ try {
       portalUrl: siteUrl.origin,
       docsBody,
       guideBodies,
+      identity,
+      aboutBody,
     }),
     'utf8'
   );
   await fs.writeFile(
     path.join(distDir, 'openapi.json'),
-    `${JSON.stringify(buildOpenApiSpec({ manifest }), null, 2)}\n`,
+    `${JSON.stringify(buildOpenApiSpec({ manifest, identity }), null, 2)}\n`,
     'utf8'
   );
 
