@@ -134,3 +134,9 @@ india.gov.in with attribution to the National Portal of India retained on every 
 
 ## 📄 License
 This project is licensed under the [MIT License](LICENSE).
+
+<!-- identity:start -->
+## Built by
+
+Built and maintained by [Shrinivas Nemagoudar](https://www.shrinivasn.com/) ([GitHub](https://github.com/shrinivas-sn)). Why this API exists, and how to report a bug, a data error or a feature request: [About page](https://calendar-api-web.vercel.app/about).
+<!-- identity:end -->

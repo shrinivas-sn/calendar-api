@@ -15,7 +15,7 @@
     "holidays",
     "india"
   ],
-  "author": "Antigravity",
+  "author": "Shrinivas Nemagoudar (https://www.shrinivasn.com/)",
   "license": "MIT",
   "dependencies": {
     "cors": "^2.8.6",

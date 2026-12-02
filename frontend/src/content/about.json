@@ -1,0 +1,12 @@
+{
+  "summary": "Why the India Public Holidays API exists: official Central and State/UT holiday lists from india.gov.in as free JSON, who built it, and how to report issues.",
+  "problem": "India's official holiday lists are published on india.gov.in as web pages for the Centre and each State and Union Territory. Payroll, HR, scheduling and booking software needs them as data, and copying them by hand every year for every region is slow and error-prone.",
+  "whyBuilt": "I built this API so developers can fetch gazetted and restricted holidays for any State or UT with one keyless request, from the same official lists, instead of maintaining their own copies.",
+  "audiences": [
+    "HR and payroll software teams",
+    "Developers of calendar, scheduling and booking apps",
+    "Students and hobbyists who need Indian holiday data"
+  ],
+  "howMade": "A scheduled job reads the holiday lists published on india.gov.in for the Centre and every State and UT, keeps whether each holiday is gazetted or restricted, and stores the source URL with every record.",
+  "updated": "2026-12-02"
+}
