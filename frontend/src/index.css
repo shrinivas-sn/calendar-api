@@ -104,6 +104,26 @@
 .json-boolean { color: #c084fc; }   /* Light purple */
 .json-null { color: #94a3b8; }      /* Light slate */
 
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 180ms ease-out both;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
 /* Global reduced-motion floor: sits last in index.css so it wins the cascade */
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -377,7 +377,7 @@ export default function PlaygroundPage() {
               {/* Loading Overlay */}
               {loading && (
                 <div className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm flex flex-col items-center justify-center z-10 gap-3 text-center px-4">
-                  <div className="w-10 h-10 border-3 border-saffron-500/20 border-t-saffron-500 rounded-full animate-spin" />
+                  <div className="w-10 h-10 border-2 border-saffron-500/20 border-t-saffron-500 rounded-full animate-spin" />
                   <span className="text-xs font-semibold text-slate-300">
                     {longLoad ? 'Waking up backend server (this first load takes 30-40s)...' : 'Fetching response...'}
                   </span>
