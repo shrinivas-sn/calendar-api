@@ -5,3 +5,5 @@ dist/
 *.log
 .mobile-check/
 seo/
+
+.vercel
