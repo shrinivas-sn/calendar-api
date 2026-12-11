@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "size": null,
+  "size_reason": null,
+  "profiles": [
+    "base"
+  ],
+  "skips": {},
+  "na": {},
+  "locks": {},
+  "approvals": {
+    "plan": null,
+    "design": null,
+    "result": null
+  },
+  "job": {
+    "kind": "fix",
+    "reason": "go (owner approved SEO review fix 1: make the guide article title the page's single h1)",
+    "start": "2122ac09003c04e53768c8108acf1af6d7973d56",
+    "at": "2026-12-11T04:14:42.088Z",
+    "plan_at_start": "59bcdbefd6e5adad82a27ad8a5df03809c40af2429b98485dacfe1162797d276"
+  },
+  "tiny": {
+    "at": "2026-12-11T04:13:58.313Z",
+    "start": "2122ac09003c04e53768c8108acf1af6d7973d56",
+    "kind": "fix",
+    "commands": {
+      "test": "npm --prefix frontend test",
+      "build": "npm --prefix frontend run build"
+    },
+    "baseline": {
+      "test": {
+        "exit": 0,
+        "fail": []
+      },
+      "build": {
+        "exit": 0,
+        "fail": []
+      }
+    },
+    "done": {
+      "at": "2026-12-11T04:15:20.702Z",
+      "files": 2,
+      "lines": 11,
+      "test_lines": 16,
+      "minutes": 1.4,
+      "first_commit_minutes": 1.2,
+      "questions": 0,
+      "tests": "pass"
+    },
+    "escalated": null
+  },
+  "tiny_commands": {
+    "test": "npm --prefix frontend test",
+    "build": "npm --prefix frontend run build"
+  }
+}
