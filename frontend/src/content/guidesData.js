@@ -15,6 +15,15 @@ export const CALENDAR_GUIDES = [
     ],
     sections: [
       {
+        heading: "Quick answer: what GH and RH mean",
+        content: `On an Indian holiday list, **GH** means **Gazetted Holiday** and **RH** means **Restricted Holiday**. Government lists often mark them with a "G" or an "R" next to the date.
+
+- **GH (Gazetted Holiday)**: the office, court or bank is closed, and every employee gets the day off.
+- **RH (Restricted Holiday)**: an optional day. The office stays open; only the employees who pick that day take it off. For 2026, Central Government staff in Delhi/New Delhi may pick any two RH days from the DoPT list (DoPT O.M. F.No. 12/2/2023-JCA, 3 July 2025).
+
+The Calendar API marks every holiday as \`gazetted_holiday\` or \`restricted_holiday\`. Its 2026 data for 37 jurisdictions holds 843 gazetted and 698 restricted entries.`
+      },
+      {
         heading: "1. The Statutory Framework for Indian Holidays",
         content: `In the Republic of India, public holidays are not governed by a single monolithic law. Instead, they derive authority from three legal and administrative mechanisms:
 

@@ -86,8 +86,8 @@ try {
 
   const guideSeo = {
     'gazetted-vs-restricted-holidays': {
-      title: 'Gazetted vs Restricted Holidays in India — Calendar API',
-      description: 'Central and State Gazetted holidays vs optional Restricted holidays under the Negotiable Instruments Act 1881 and DoPT orders.'
+      title: 'GH and RH Holidays: Gazetted vs Restricted Holidays in India',
+      description: 'GH means Gazetted Holiday (offices closed); RH means Restricted Holiday (optional). Rules, limits, and every 2026 Central and State list as data.'
     },
     'hrms-payroll-leave-automation': {
       title: 'HRMS Leave & Payroll Holiday Automation — Calendar API',
