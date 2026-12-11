@@ -8,6 +8,9 @@
 - 2026-12-11 job fix: go (owner approved SEO review fix 1: make the guide article title the page's single h1)
 - 2026-12-11 tiny fix: go (owner approved SEO review fix 1: make the guide article title the page's single h1) (baseline: test exit 0, 0 failing lines; build exit 0)
 - 2026-12-11 tiny done: 2 files, 11 lines, 1.4 min (first commit after 1.2 min), tests pass, owner questions before the first edit 0
+- 2026-12-11 job change: ok do it (owner approved the GH/RH brief: opening answer, new title and description on the gazetted guide); cleared tiny
+- 2026-12-11 tiny change: ok do it (owner approved the GH/RH brief: opening answer, new title and description on the gazetted guide) (baseline: test exit 0, 0 failing lines; build exit 0)
+- 2026-12-11 tiny done: 2 files, 13 lines, 1.4 min (first commit after 1 min), tests pass, owner questions before the first edit 0
 
 ## Problems
 

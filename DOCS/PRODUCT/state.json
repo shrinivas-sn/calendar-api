@@ -14,16 +14,20 @@
     "result": null
   },
   "job": {
-    "kind": "fix",
-    "reason": "go (owner approved SEO review fix 1: make the guide article title the page's single h1)",
-    "start": "2122ac09003c04e53768c8108acf1af6d7973d56",
-    "at": "2026-12-11T04:14:42.088Z",
+    "kind": "change",
+    "reason": "ok do it (owner approved the GH/RH brief: opening answer, new title and description on the gazetted guide)",
+    "start": "8324dbb29a393ff0e74499c96626bb259ef3f92a",
+    "at": "2026-12-11T04:20:12.441Z",
     "plan_at_start": "59bcdbefd6e5adad82a27ad8a5df03809c40af2429b98485dacfe1162797d276"
   },
+  "tiny_commands": {
+    "test": "npm --prefix frontend test",
+    "build": "npm --prefix frontend run build"
+  },
   "tiny": {
-    "at": "2026-12-11T04:13:58.313Z",
-    "start": "2122ac09003c04e53768c8108acf1af6d7973d56",
-    "kind": "fix",
+    "at": "2026-12-11T04:19:41.354Z",
+    "start": "8324dbb29a393ff0e74499c96626bb259ef3f92a",
+    "kind": "change",
     "commands": {
       "test": "npm --prefix frontend test",
       "build": "npm --prefix frontend run build"
@@ -39,19 +43,15 @@
       }
     },
     "done": {
-      "at": "2026-12-11T04:15:20.702Z",
+      "at": "2026-12-11T04:21:03.896Z",
       "files": 2,
-      "lines": 11,
-      "test_lines": 16,
+      "lines": 13,
+      "test_lines": 0,
       "minutes": 1.4,
-      "first_commit_minutes": 1.2,
+      "first_commit_minutes": 1,
       "questions": 0,
       "tests": "pass"
     },
     "escalated": null
-  },
-  "tiny_commands": {
-    "test": "npm --prefix frontend test",
-    "build": "npm --prefix frontend run build"
   }
 }
