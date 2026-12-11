@@ -33,6 +33,22 @@ after(async () => {
 const renderRoute = (route) =>
   renderToString(h(MemoryRouter, { initialEntries: [route] }, h(App.AppContent)));
 
+test('guide article pages use the article title as their single h1; /guides keeps "Guides"', async () => {
+  const { CALENDAR_GUIDES } = await vite.ssrLoadModule('/src/content/guidesData.js');
+  const h1s = (html) => [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
+  const indexH1 = h1s(renderRoute('/guides'));
+  assert.deepEqual(indexH1, ['Guides'], '/guides expected a single "Guides" h1');
+  for (const guide of CALENDAR_GUIDES) {
+    const found = h1s(renderRoute(`/guides/${guide.id}`));
+    assert.equal(found.length, 1, `/guides/${guide.id} expected 1 h1, got ${found.length}`);
+    assert.equal(
+      found[0].replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"'),
+      guide.title,
+      `/guides/${guide.id} h1 should be the article title`,
+    );
+  }
+});
+
 test('SSR renders /about with required sections, mailto links, and footer byline on /', () => {
   const identity = JSON.parse(fs.readFileSync(path.join(projectDir, 'src', 'content', 'identity.json'), 'utf8'));
   const aboutHtml = renderRoute('/about');

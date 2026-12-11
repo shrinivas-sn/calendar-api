@@ -11,6 +11,9 @@ export default function GuidesPage() {
   const [selectedGuideState, setSelectedGuideState] = useState(CALENDAR_GUIDES[0]);
   const selectedGuide = matchedGuide || selectedGuideState;
   const [copiedCodeIndex, setCopiedCodeIndex] = useState(null);
+  // On an article page the article title is the page's h1; on /guides the page heading is.
+  const PageHeading = matchedGuide ? 'p' : 'h1';
+  const ArticleHeading = matchedGuide ? 'h1' : 'h2';
 
   const handleCopy = (code, index) => {
     navigator.clipboard.writeText(code);
@@ -22,9 +25,9 @@ export default function GuidesPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
       {/* Header section */}
       <div className="mb-6">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">
+        <PageHeading className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">
           Guides
-        </h1>
+        </PageHeading>
         <p className="text-slate-400 text-sm sm:text-base max-w-3xl">
           How Indian public holidays work, and how to use this API in HR and payroll systems.
         </p>
@@ -85,9 +88,9 @@ export default function GuidesPage() {
               </span>
               <span className="text-xs text-slate-500">Updated {selectedGuide.date} · Last updated: 01 Dec 2026</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white leading-normal mb-3">
+            <ArticleHeading className="text-2xl sm:text-3xl font-extrabold text-white leading-normal mb-3">
               {selectedGuide.title}
-            </h2>
+            </ArticleHeading>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
               {selectedGuide.summary}
             </p>
