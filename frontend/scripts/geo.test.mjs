@@ -10,6 +10,7 @@ import {
   buildLlmsTxt,
   buildOpenApiSpec,
   buildTechArticleJsonLd,
+  buildWebApiGraph,
   stripHtml,
   toIsoDate,
 } from './geo.mjs';
@@ -75,4 +76,15 @@ test('JSON-LD builders include TechArticle dateModified and BreadcrumbList items
   });
   assert.equal(crumbs['@type'], 'BreadcrumbList');
   assert.equal(crumbs.itemListElement.length, 2);
+});
+
+test('buildWebApiGraph includes a WebSite whose publisher is the person id', () => {
+  const identity = JSON.parse(fs.readFileSync(path.join(projectDir, 'src', 'content', 'identity.json'), 'utf8'));
+  const graph = buildWebApiGraph({ identity, manifest });
+  const site = graph['@graph'].find((n) => n['@type'] === 'WebSite');
+  assert.ok(site, 'missing WebSite node');
+  assert.equal(site['@id'], `${identity.project.portal}/#website`);
+  assert.equal(site.url, identity.project.portal);
+  assert.equal(site.name, identity.project.name);
+  assert.equal(site.publisher?.['@id'], identity.person.id);
 });
