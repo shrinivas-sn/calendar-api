@@ -139,4 +139,5 @@ This project is licensed under the [MIT License](LICENSE).
 ## Built by
 
 Built and maintained by [Shrinivas Nemagoudar](https://www.shrinivasn.com/) ([GitHub](https://github.com/shrinivas-sn)). Why this API exists, and how to report a bug, a data error or a feature request: [About page](https://calendar-api-web.vercel.app/about).
+More free India data APIs by Shrinivas Nemagoudar: [23 more on the About page](https://calendar-api-web.vercel.app/about#more-apis).
 <!-- identity:end -->
