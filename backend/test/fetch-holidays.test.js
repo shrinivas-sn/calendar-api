@@ -10,7 +10,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const { runYear, toHolidays, fetchRegionItems, fetchPage } = require('../scripts/fetch-holidays');
+const { runYear, toHolidays, fetchRegionItems, fetchPage, writeCentralOnlyYear } = require('../scripts/fetch-holidays');
 const regions = require('../config/regions');
 
 const SCRIPT = path.join(__dirname, '..', 'scripts', 'fetch-holidays.js');
@@ -201,6 +201,37 @@ test('S21: new year written; unchanged rerun writes nothing; one change rewrites
     const ka = JSON.parse(fs.readFileSync(kaFile, 'utf8'));
     assert.equal(ka.data[1].date, '2027-08-16');
     assert.equal(ka.meta.lastVerified, '2027-01-01');
+  } finally {
+    fs.rmSync(dataDir, { recursive: true, force: true });
+  }
+});
+
+test('central-only year writes central file and no state files', () => {
+  const dataDir = tempDir();
+  try {
+    const holidays = toHolidays([
+      raw('2027-01-26', 'Republic Day'),
+      raw('2027-08-15', 'Independence Day'),
+      raw('2027-10-02', "Mahatma Gandhi's Birthday"),
+    ]);
+    const out = writeCentralOnlyYear({
+      year: 2027,
+      holidays,
+      dataDir,
+      today: '2026-12-16',
+      source: 'DoPT OM F.No.12/2/2023-JCA dated 2026-07-16',
+    });
+    assert.equal(out.centralOnly, true);
+    const yearInDir = path.join(dataDir, '2027', 'IN');
+    const entries = fs.readdirSync(yearInDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+    assert.deepEqual(entries, ['central']);
+    const central = JSON.parse(fs.readFileSync(path.join(yearInDir, 'central', 'holidays.json'), 'utf8'));
+    assert.equal(central.region, 'central');
+    assert.equal(central.data.length, 3);
+    const index = JSON.parse(fs.readFileSync(path.join(yearInDir, 'INDEX.json'), 'utf8'));
+    assert.equal(index.centralOnly, true);
+    assert.equal(index.totalRegions, 1);
+    assert.deepEqual(index.regions.map((r) => r.region), ['central']);
   } finally {
     fs.rmSync(dataDir, { recursive: true, force: true });
   }

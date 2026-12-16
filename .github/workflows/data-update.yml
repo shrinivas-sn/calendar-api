@@ -5,7 +5,10 @@
 # - Something changed: runs the data checks and tests, then opens (or updates) one
 #   pull request on branch `data-update`. Merging it deploys the new data.
 # - The source failed, or next year is still not fully published in December:
-#   the run fails, so GitHub emails the repo owner.
+#   the run fails, so GitHub emails the repo owner — except when the india.gov.in
+#   holiday source itself is unavailable (15/12/2026: /internal/cms returns 405 and
+#   the portal is under maintenance), in which case it warns, opens one
+#   source-unavailable issue, and exits 0.
 # It never pushes to main and never writes partial data (see fetch-holidays.js).
 #
 # Opening the pull request needs the repo setting "Allow GitHub Actions to create
@@ -15,12 +18,13 @@ name: data-update
 on:
   schedule:
     - cron: '19 4 1 * *'    # 04:19 UTC (09:49 IST) on the 1st of every month (off-peak minute)
-    - cron: '19 4 15 12 *'  # 04:19 UTC on Dec 15 to catch late-published next-year state calendars
+    - cron: '19 4 15 12 *'  # 04:19 UTC on Dec 15 (source currently unavailable: warns + exits 0)
   workflow_dispatch:
 
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 concurrency:
   group: data-update
@@ -43,14 +47,21 @@ jobs:
           YEAR=$(date -u +%Y)
           NEXT=$((YEAR + 1))
           set +e
-          node backend/scripts/fetch-holidays.js --year "$YEAR"; CURRENT_EXIT=$?
-          node backend/scripts/fetch-holidays.js --year "$NEXT"; NEXT_EXIT=$?
+          node backend/scripts/fetch-holidays.js --year "$YEAR" 2>&1 | tee fetch-current.log
+          CURRENT_EXIT=${PIPESTATUS[0]}
+          node backend/scripts/fetch-holidays.js --year "$NEXT" 2>&1 | tee fetch-next.log
+          NEXT_EXIT=${PIPESTATUS[0]}
           set -e
+          UNAVAILABLE=false
+          if grep -q "CMS returned status 405" fetch-current.log || grep -q "CMS returned status 405" fetch-next.log; then
+            UNAVAILABLE=true
+          fi
           {
             echo "year=$YEAR"
             echo "next=$NEXT"
             echo "current_exit=$CURRENT_EXIT"
             echo "next_exit=$NEXT_EXIT"
+            echo "source_unavailable=$UNAVAILABLE"
             if [ -n "$(git status --porcelain backend/data)" ]; then echo "changed=true"; else echo "changed=false"; fi
           } >> "$GITHUB_OUTPUT"
 
@@ -77,7 +88,23 @@ jobs:
               --body "Automatic monthly check found changed holiday data. Review the file changes, then merge to deploy. Data checks and tests passed in the run that opened this."
           fi
 
+      - name: Open a source-unavailable issue
+        if: steps.fetch.outputs.source_unavailable == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          echo "::warning::india.gov.in holiday source is unavailable (HTTP 405); no data written."
+          if [ -n "$(gh issue list --label source-unavailable --state open --json number --jq '.[0].number')" ]; then
+            echo "A source-unavailable issue is already open."; exit 0
+          fi
+          gh label create source-unavailable --description "Upstream holiday source is unavailable" --force
+          gh issue create --label source-unavailable \
+            --title "india.gov.in holiday source is unavailable (HTTP 405)" \
+            --body "fetch-holidays.js received HTTP 405 from https://www.india.gov.in/internal/cms (portal currently shows maintenance / 404 shell). No 2027 data was written. See DOCS/WORK/2026-12-16/WORK.md for the DoPT 2027 central list and next steps."
+
       - name: Fail on source errors or late next-year data
+        if: steps.fetch.outputs.source_unavailable != 'true'
         run: |
           CURRENT_EXIT=${{ steps.fetch.outputs.current_exit }}
           NEXT_EXIT=${{ steps.fetch.outputs.next_exit }}

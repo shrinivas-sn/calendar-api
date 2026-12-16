@@ -298,7 +298,42 @@ async function runYear({
   return { status: 'updated', failures, notReady, changed };
 }
 
-module.exports = { runYear, toHolidays, fetchRegionItems, fetchPage, parseYearArg, EXIT };
+function writeCentralOnlyYear({
+  year,
+  holidays,
+  dataDir = DATA_DIR,
+  today = new Date().toISOString().split('T')[0],
+  source = SOURCE_NAME,
+}) {
+  const outputDir = path.join(dataDir, String(year), 'IN', 'central');
+  fs.mkdirSync(outputDir, { recursive: true });
+  const file = buildFile(holidays, 'central', year, today);
+  file.meta.source = source;
+  file.meta.centralOnly = true;
+  fs.writeFileSync(path.join(outputDir, 'holidays.json'), JSON.stringify(file, null, 2), 'utf8');
+
+  const indexData = {
+    country: "IN",
+    year,
+    lastUpdated: today,
+    centralOnly: true,
+    totalRegions: 1,
+    regions: [
+      {
+        region: "central",
+        path: `data/${year}/IN/central/holidays.json`,
+        year,
+        totalHolidays: file.meta.totalHolidays,
+        gazettedCount: file.meta.gazettedCount,
+        restrictedCount: file.meta.restrictedCount,
+      },
+    ],
+  };
+  fs.writeFileSync(path.join(dataDir, String(year), 'IN', 'INDEX.json'), JSON.stringify(indexData, null, 2), 'utf8');
+  return { status: 'updated', centralOnly: true, changed: ['central'] };
+}
+
+module.exports = { runYear, toHolidays, fetchRegionItems, fetchPage, parseYearArg, writeCentralOnlyYear, EXIT };
 
 if (require.main === module) {
   const year = parseYearArg(process.argv);
