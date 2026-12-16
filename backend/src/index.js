@@ -3,6 +3,7 @@ const cors = require('cors');
 const rateLimit = require('express-rate-limit');
 const fs = require('fs');
 const path = require('path');
+const regionList = require('../config/regions');
 
 const PORT = process.env.PORT || 3000;
 const DEFAULT_DATA_DIR = path.join(__dirname, '..', 'data');
@@ -81,6 +82,7 @@ function createApp({ dataDir = process.env.CALENDAR_DATA_DIR || DEFAULT_DATA_DIR
       data,
       meta: {
         apiVersion: "v1",
+        ...(year && isCentralOnly(year) ? { centralOnly: true } : {}),
         totalResults: Array.isArray(data) ? data.length : 1,
         generatedAt: new Date().toISOString(),
         ...extraMeta
@@ -93,6 +95,27 @@ function createApp({ dataDir = process.env.CALENDAR_DATA_DIR || DEFAULT_DATA_DIR
 
   function yearHasData(year) {
     return fs.existsSync(path.join(dataDir, String(year)));
+  }
+
+  // True when the year holds only the central government list.
+  const centralOnlyCache = new Map();
+  function isCentralOnly(year) {
+    const key = String(year);
+    if (!centralOnlyCache.has(key)) {
+      let value = false;
+      try {
+        value = JSON.parse(fs.readFileSync(path.join(dataDir, key, 'IN', 'INDEX.json'), 'utf8')).centralOnly === true;
+      } catch {
+        // no index: treat as a full year
+      }
+      centralOnlyCache.set(key, value);
+    }
+    return centralOnlyCache.get(key);
+  }
+
+  // A real region whose list for that year is still to come.
+  function notPublishedYet(year, region) {
+    return Boolean(region) && region !== 'central' && isCentralOnly(year) && regionList.some(r => r.code === region);
   }
 
   // Helper to load holiday data from local JSON files
@@ -189,6 +212,9 @@ function createApp({ dataDir = process.env.CALENDAR_DATA_DIR || DEFAULT_DATA_DIR
     if (!region) return { valid: true };
     if (region !== 'central' && !/^[A-Z]{2}$/.test(region)) {
       return { valid: false, message: "Region parameter must be a 2-letter state/UT code or 'central'", status: 400 };
+    }
+    if (notPublishedYet(year, region)) {
+      return { valid: false, message: `State and union territory holidays are not published yet for ${year}; use region=central`, status: 404 };
     }
     const regionDir = path.join(dataDir, String(year), 'IN', region);
     if (!fs.existsSync(regionDir)) {
@@ -350,7 +376,7 @@ function createApp({ dataDir = process.env.CALENDAR_DATA_DIR || DEFAULT_DATA_DIR
       
       // If no holidays left in this year, check next year
       if (upcoming.length === 0) {
-        if (yearHasData(nextYear)) {
+        if (yearHasData(nextYear) && !notPublishedYet(nextYear, region)) {
           try {
             const nextYearHolidays = loadAndMergeHolidays(nextYear, region, scope);
             upcoming = nextYearHolidays.filter(h => h.date > date);
@@ -367,7 +393,7 @@ function createApp({ dataDir = process.env.CALENDAR_DATA_DIR || DEFAULT_DATA_DIR
         return sendSuccess(res, country, currentYear, region, matching);
       } else {
         // An empty answer because next year's data is not published yet must say so.
-        const extraMeta = yearHasData(nextYear) ? {} : { yearsWithoutData: [nextYear] };
+        const extraMeta = yearHasData(nextYear) && !notPublishedYet(nextYear, region) ? {} : { yearsWithoutData: [nextYear] };
         return sendSuccess(res, country, year, region, [], extraMeta);
       }
     } catch (err) {
@@ -410,7 +436,7 @@ function createApp({ dataDir = process.env.CALENDAR_DATA_DIR || DEFAULT_DATA_DIR
       const yearsWithoutData = [];
       
       for (let y = startYear; y <= endYear; y++) {
-        if (!yearHasData(y)) {
+        if (!yearHasData(y) || notPublishedYet(y, region)) {
           yearsWithoutData.push(y);
         } else {
           // Validate region for this year if region is requested
@@ -425,6 +451,11 @@ function createApp({ dataDir = process.env.CALENDAR_DATA_DIR || DEFAULT_DATA_DIR
       }
       
       if (!hasAnyData) {
+        const unpublished = yearsWithoutData.find(y => notPublishedYet(y, region));
+        if (unpublished) {
+          const check = validateRegion(unpublished, region);
+          return sendError(res, check.message, check.status);
+        }
         return sendError(res, "Data not available for the requested year range", 404);
       }
       

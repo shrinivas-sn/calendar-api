@@ -1,0 +1,506 @@
+{
+  "country": "IN",
+  "year": 2027,
+  "region": "central",
+  "data": [
+    {
+      "name": "New Year's Day",
+      "date": "2027-01-01",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Makar Sankranti / Magha Bihu",
+      "date": "2027-01-14",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Pongal, Guru Gobind Singh's Birthday",
+      "date": "2027-01-15",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Republic Day",
+      "date": "2027-01-26",
+      "type": "gazetted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Gazetted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Sri Panchami, Basant Panchami",
+      "date": "2027-02-11",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Shiva Ji Jayanti",
+      "date": "2027-02-19",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Guru Ravi Das's Birthday",
+      "date": "2027-02-20",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Swami Dayananda Saraswati's Birthday",
+      "date": "2027-03-02",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Jamat-Ul-Vida",
+      "date": "2027-03-05",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Maha Shivratri",
+      "date": "2027-03-06",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Id-ul-Fitr",
+      "date": "2027-03-10",
+      "type": "gazetted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Gazetted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Holika Dahan, Dolyatra",
+      "date": "2027-03-22",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Holi",
+      "date": "2027-03-23",
+      "type": "gazetted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Gazetted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Good Friday",
+      "date": "2027-03-26",
+      "type": "gazetted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Gazetted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Easter Sunday",
+      "date": "2027-03-28",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Chaitra Sukladi / Gudi Padava / Ugadi / Cheti Chand / 1st Navratra",
+      "date": "2027-04-07",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Vaisakhi / Vishu / Meshadi (Tamil New Year's Day)",
+      "date": "2027-04-14",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Ram Navami",
+      "date": "2027-04-15",
+      "type": "gazetted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Gazetted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Vaisakhadi (Bengal) / Bahag Bihu (Assam)",
+      "date": "2027-04-15",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Mahavir Jayanti",
+      "date": "2027-04-19",
+      "type": "gazetted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Gazetted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Guru Rabindranath Tagore's Birthday",
+      "date": "2027-05-09",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Id-ul-Zuha (Bakrid)",
+      "date": "2027-05-17",
+      "type": "gazetted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Gazetted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Budha Purnima",
+      "date": "2027-05-20",
+      "type": "gazetted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Gazetted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Muharram",
+      "date": "2027-06-16",
+      "type": "gazetted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Gazetted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Rath Yatra",
+      "date": "2027-07-05",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Independence Day",
+      "date": "2027-08-15",
+      "type": "gazetted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Gazetted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Milad-un-Nabi or Id-e-Milad (Prophet Mohammad's Birthday)",
+      "date": "2027-08-15",
+      "type": "gazetted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Gazetted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Parsi New Year's day / Navroz",
+      "date": "2027-08-15",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Raksha Bandhan",
+      "date": "2027-08-17",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Janmashtami (Vaishnav)",
+      "date": "2027-08-25",
+      "type": "gazetted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Gazetted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Ganesh Chaturthi / Vinayak Chaturthi",
+      "date": "2027-09-04",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Onam or Thiru Onam Day",
+      "date": "2027-09-12",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Mahatma Gandhi's Birthday",
+      "date": "2027-10-02",
+      "type": "gazetted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Gazetted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Dusshera (Saptami)",
+      "date": "2027-10-06",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Dussehra (Mahashtami)",
+      "date": "2027-10-07",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Dussehra (Mahanavmi)",
+      "date": "2027-10-08",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Dussehra (Vijaya Dashmi)",
+      "date": "2027-10-09",
+      "type": "gazetted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Gazetted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Maharishi Valmiki's Birthday",
+      "date": "2027-10-15",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Karaka Chaturthi (Karwa Chouth)",
+      "date": "2027-10-18",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Naraka Chaturdasi",
+      "date": "2027-10-28",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Diwali (Deepavali)",
+      "date": "2027-10-29",
+      "type": "gazetted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Gazetted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Govardhan Puja",
+      "date": "2027-10-30",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Bhai Duj",
+      "date": "2027-10-31",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Pratihar Shashthi or Surya Shashthi (Chhath Puja)",
+      "date": "2027-11-04",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Guru Nanak's Birthday",
+      "date": "2027-11-14",
+      "type": "gazetted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Gazetted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Guru Teg Bahadur's Martyrdom Day",
+      "date": "2027-11-24",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Hazarat Ali's Birthday",
+      "date": "2027-12-12",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Christmas Eve",
+      "date": "2027-12-24",
+      "type": "restricted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Restricted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    },
+    {
+      "name": "Christmas Day",
+      "date": "2027-12-25",
+      "type": "gazetted_holiday",
+      "region": [
+        "IN"
+      ],
+      "description": "Gazetted Holiday",
+      "source": "https://media.nitdelhi.ac.in/uploads/web_media/Holiday-list-2027@nitdelhia3ad3cf8-1579-4856-ae4d-da10c2d40693.pdf"
+    }
+  ],
+  "meta": {
+    "apiVersion": "v1",
+    "totalHolidays": 49,
+    "gazettedCount": 17,
+    "restrictedCount": 32,
+    "source": "DoPT O.M. F.No.12/2/2023-JCA dated 16/07/2026, Ministry of Personnel, Public Grievances and Pensions",
+    "lastVerified": "2026-12-16",
+    "centralOnly": true
+  }
+}

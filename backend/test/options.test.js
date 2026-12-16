@@ -11,7 +11,7 @@ const app = require('../src/index');
 const { startServer, getJson } = require('./helpers');
 
 const dataDir = path.join(__dirname, '..', 'data');
-const latest = Math.max(...fs.readdirSync(dataDir).filter((n) => /^\d{4}$/.test(n)).map(Number));
+const latest = require('./helpers').latestFullYear();
 const readList = (region) =>
   JSON.parse(fs.readFileSync(path.join(dataDir, String(latest), 'IN', region, 'holidays.json'), 'utf8')).data;
 

@@ -72,6 +72,8 @@ The Vite React client will run on `http://localhost:5173/`. By default, the loca
 All requests expect query parameters. Format dates in `YYYY-MM-DD`. Region codes must be uppercase 2-letter Indian state/UT codes (e.g., `KA`, `MH`, `DL`) or `central`.
 
 ### 1. Fetch Holidays List
+> **2027 is published for the central government only** (from DoPT O.M. F.No.12/2/2023-JCA, 16 July 2026): omit `region` or use `region=central`. State and union territory requests for 2027 return 404 until `india.gov.in` publishes them again; `meta.centralOnly` marks such answers.
+
 ```http
 GET /v1/holidays?country=IN&year=2026[&region=KA]
 ```

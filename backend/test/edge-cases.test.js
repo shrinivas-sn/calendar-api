@@ -57,8 +57,8 @@ test('S8: a range touching a year without data keeps its data and names that yea
 });
 
 test('S9: lowercase region returns the same data as uppercase and echoes uppercase', async () => {
-  const lower = await getJson(server.baseUrl, `/v1/holidays?country=IN&year=${latest}&region=ka`);
-  const upper = await getJson(server.baseUrl, `/v1/holidays?country=IN&year=${latest}&region=KA`);
+  const lower = await getJson(server.baseUrl, `/v1/holidays?country=IN&year=${require('./helpers').latestFullYear()}&region=ka`);
+  const upper = await getJson(server.baseUrl, `/v1/holidays?country=IN&year=${require('./helpers').latestFullYear()}&region=KA`);
   assert.equal(lower.status, 200);
   assert.equal(lower.body.region, 'KA');
   assert.deepEqual(lower.body.data, upper.body.data);

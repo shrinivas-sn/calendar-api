@@ -41,4 +41,15 @@ function stripAdded(value) {
   return value;
 }
 
-module.exports = { startServer, getJson, CHARACTERIZATION_URLS, stripAdded };
+// The newest year that has every region. A centralOnly year has the central list alone.
+function latestFullYear() {
+  const fs = require('fs');
+  const path = require('path');
+  const dataDir = path.join(__dirname, '..', 'data');
+  return Math.max(...fs.readdirSync(dataDir)
+    .filter((n) => /^\d{4}$/.test(n))
+    .filter((n) => JSON.parse(fs.readFileSync(path.join(dataDir, n, 'IN', 'INDEX.json'), 'utf8')).centralOnly !== true)
+    .map(Number));
+}
+
+module.exports = { latestFullYear, startServer, getJson, CHARACTERIZATION_URLS, stripAdded };

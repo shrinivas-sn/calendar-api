@@ -259,9 +259,17 @@ async function runYear({
   }
 
   // 2. Write only regions whose holidays changed.
+  // A central-only year carries another source, so the full year rewrites every file.
+  let centralOnly = false;
+  try {
+    centralOnly = JSON.parse(fs.readFileSync(path.join(dataDir, String(year), 'IN', 'INDEX.json'), 'utf8')).centralOnly === true;
+  } catch {
+    // no saved index for this year
+  }
+
   const changed = [];
   for (const { region, holidays } of results) {
-    const existing = readExisting(dataDir, year, region.code);
+    const existing = centralOnly ? null : readExisting(dataDir, year, region.code);
     if (existing && fingerprint(existing) === fingerprint(holidays)) continue;
     const outputDir = path.join(dataDir, String(year), 'IN', region.code);
     fs.mkdirSync(outputDir, { recursive: true });

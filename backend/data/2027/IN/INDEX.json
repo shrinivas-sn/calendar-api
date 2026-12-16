@@ -1,0 +1,17 @@
+{
+  "country": "IN",
+  "year": 2027,
+  "lastUpdated": "2026-12-16",
+  "centralOnly": true,
+  "totalRegions": 1,
+  "regions": [
+    {
+      "region": "central",
+      "path": "data/2027/IN/central/holidays.json",
+      "year": 2027,
+      "totalHolidays": 49,
+      "gazettedCount": 17,
+      "restrictedCount": 32
+    }
+  ]
+}

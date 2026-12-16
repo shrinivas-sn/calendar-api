@@ -26,6 +26,16 @@ function verifyYear(dataDir, year) {
     return { errors, warnings };
   }
 
+  // A year published for the central government only (see INDEX.json centralOnly)
+  // holds one list, taken from the DoPT order instead of india.gov.in.
+  let centralOnly = false;
+  try {
+    centralOnly = JSON.parse(fs.readFileSync(path.join(baseDir, 'INDEX.json'), 'utf8')).centralOnly === true;
+  } catch {
+    // reported below
+  }
+  const expected = centralOnly ? ['central'] : regions;
+
   // 1. Verify INDEX.json
   const indexPath = path.join(baseDir, 'INDEX.json');
   if (!fs.existsSync(indexPath)) {
@@ -39,8 +49,8 @@ function verifyYear(dataDir, year) {
       if (index.year !== year) {
         errors.push(`INDEX.json year is not ${year}: ${index.year}`);
       }
-      if (index.totalRegions !== regions.length) {
-        errors.push(`INDEX.json totalRegions count mismatch: expected ${regions.length}, found ${index.totalRegions}`);
+      if (index.totalRegions !== expected.length) {
+        errors.push(`INDEX.json totalRegions count mismatch: expected ${expected.length}, found ${index.totalRegions}`);
       }
     } catch (err) {
       errors.push(`Failed to parse INDEX.json: ${err.message}`);
@@ -48,7 +58,7 @@ function verifyYear(dataDir, year) {
   }
 
   // 2. Verify each region folder
-  for (const region of regions) {
+  for (const region of expected) {
     const jsonPath = path.join(baseDir, region, 'holidays.json');
 
     if (!fs.existsSync(jsonPath)) {
@@ -120,7 +130,7 @@ function verifyYear(dataDir, year) {
       }
 
       // Check source
-      if (holiday.source !== SOURCE_URL) {
+      if (centralOnly ? !String(holiday.source).startsWith('https://') : holiday.source !== SOURCE_URL) {
         errors.push(`[${region}] Source URL mismatch: ${holiday.source}`);
       }
     }

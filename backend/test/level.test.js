@@ -10,7 +10,7 @@ const app = require('../src/index');
 const { startServer, getJson } = require('./helpers');
 
 const dataDir = path.join(__dirname, '..', 'data');
-const latest = Math.max(...fs.readdirSync(dataDir).filter((n) => /^\d{4}$/.test(n)).map(Number));
+const latest = require('./helpers').latestFullYear();
 const region = 'KA';
 const stateFile = JSON.parse(fs.readFileSync(path.join(dataDir, String(latest), 'IN', region, 'holidays.json'), 'utf8'));
 const stateKeys = new Set(stateFile.data.map((h) => `${h.date}_${h.name}`));

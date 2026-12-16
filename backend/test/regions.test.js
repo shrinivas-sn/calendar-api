@@ -14,10 +14,15 @@ test('S12: 37 regions, unique codes, exactly one central entry', () => {
   for (const r of regions) assert.ok(r.name && r.alias && r.code, JSON.stringify(r));
 });
 
-test('S12: region codes equal the region folders of the newest data year', () => {
+// Owner-approved 16/12/2026: a year may hold the central list alone (INDEX.json
+// centralOnly) while the state lists are unavailable.
+test('S12: region codes equal the region folders of the newest full data year', () => {
   const dataDir = path.join(__dirname, '..', 'data');
-  const latest = Math.max(...fs.readdirSync(dataDir).filter((n) => /^\d{4}$/.test(n)).map(Number));
-  const folders = fs.readdirSync(path.join(dataDir, String(latest), 'IN'), { withFileTypes: true })
+  const years = fs.readdirSync(dataDir).filter((n) => /^\d{4}$/.test(n)).map(Number).sort((a, b) => b - a);
+  const foldersOf = (year) => fs.readdirSync(path.join(dataDir, String(year), 'IN'), { withFileTypes: true })
     .filter((d) => d.isDirectory()).map((d) => d.name);
-  assert.deepEqual(new Set(regions.map((r) => r.code)), new Set(folders));
+  const centralOnly = (year) => JSON.parse(fs.readFileSync(path.join(dataDir, String(year), 'IN', 'INDEX.json'), 'utf8')).centralOnly === true;
+  for (const year of years.filter(centralOnly)) assert.deepEqual(foldersOf(year), ['central']);
+  const latestFull = years.find((year) => !centralOnly(year));
+  assert.deepEqual(new Set(regions.map((r) => r.code)), new Set(foldersOf(latestFull)));
 });
