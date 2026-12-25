@@ -11,6 +11,9 @@
 - 2026-12-11 job change: ok do it (owner approved the GH/RH brief: opening answer, new title and description on the gazetted guide); cleared tiny
 - 2026-12-11 tiny change: ok do it (owner approved the GH/RH brief: opening answer, new title and description on the gazetted guide) (baseline: test exit 0, 0 failing lines; build exit 0)
 - 2026-12-11 tiny done: 2 files, 13 lines, 1.4 min (first commit after 1 min), tests pass, owner questions before the first edit 0
+- 2026-12-25 job change: go ahead with the caching fix and slow API fix; cleared tiny
+- 2026-12-25 tiny change: go ahead with the caching fix and slow API fix (baseline: test exit 0, 0 failing lines; build exit 0)
+- 2026-12-25 tiny done: 1 files (and 1 test files), 4 lines, 2.4 min (first commit after 1.8 min), tests pass, owner questions before the first edit 0, what people enter: kept, slop: clean
 
 ## Problems
 

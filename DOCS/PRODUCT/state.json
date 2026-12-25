@@ -15,21 +15,21 @@
   },
   "job": {
     "kind": "change",
-    "reason": "ok do it (owner approved the GH/RH brief: opening answer, new title and description on the gazetted guide)",
-    "start": "8324dbb29a393ff0e74499c96626bb259ef3f92a",
-    "at": "2026-12-11T04:20:12.441Z",
+    "reason": "go ahead with the caching fix and slow API fix",
+    "start": "7867b3bbf84163e67d0b63dbd2632e2ea126fa65",
+    "at": "2026-12-25T18:24:31.872Z",
     "plan_at_start": "59bcdbefd6e5adad82a27ad8a5df03809c40af2429b98485dacfe1162797d276"
   },
   "tiny_commands": {
-    "test": "npm --prefix frontend test",
+    "test": "npm test",
     "build": "npm --prefix frontend run build"
   },
   "tiny": {
-    "at": "2026-12-11T04:19:41.354Z",
-    "start": "8324dbb29a393ff0e74499c96626bb259ef3f92a",
+    "at": "2026-12-25T18:24:12.287Z",
+    "start": "7867b3bbf84163e67d0b63dbd2632e2ea126fa65",
     "kind": "change",
     "commands": {
-      "test": "npm --prefix frontend test",
+      "test": "npm test",
       "build": "npm --prefix frontend run build"
     },
     "baseline": {
@@ -43,14 +43,17 @@
       }
     },
     "done": {
-      "at": "2026-12-11T04:21:03.896Z",
-      "files": 2,
-      "lines": 13,
-      "test_lines": 0,
-      "minutes": 1.4,
-      "first_commit_minutes": 1,
+      "at": "2026-12-25T18:26:37.721Z",
+      "files": 1,
+      "test_files": 1,
+      "lines": 4,
+      "test_lines": 2,
+      "minutes": 2.4,
+      "first_commit_minutes": 1.8,
       "questions": 0,
-      "tests": "pass"
+      "tests": "pass",
+      "input": "kept",
+      "slop": "clean"
     },
     "escalated": null
   }
