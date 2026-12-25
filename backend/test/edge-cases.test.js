@@ -77,7 +77,7 @@ test('S9: a malformed region is still 400', async () => {
 
 test('S11: 200 responses are cacheable for an hour; errors are not', async () => {
   const ok = await getJson(server.baseUrl, `/v1/holidays?country=IN&year=${latest}`);
-  assert.equal(ok.headers.get('cache-control'), 'public, max-age=3600');
+  assert.equal(ok.headers.get('cache-control'), 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800');
   const bad = await getJson(server.baseUrl, '/v1/holidays?country=IN&year=abcd');
   assert.equal(bad.status, 400);
   assert.equal(bad.headers.get('cache-control'), null);
