@@ -14,6 +14,9 @@
 - 2026-12-25 job change: go ahead with the caching fix and slow API fix; cleared tiny
 - 2026-12-25 tiny change: go ahead with the caching fix and slow API fix (baseline: test exit 0, 0 failing lines; build exit 0)
 - 2026-12-25 tiny done: 1 files (and 1 test files), 4 lines, 2.4 min (first commit after 1.8 min), tests pass, owner questions before the first edit 0, what people enter: kept, slop: clean
+- 2026-12-26 job fix: then don't wait for my for the fix and wait local if all good then push; cleared tiny
+- 2026-12-26 tiny fix: then don't wait for my for the fix and wait local if all good then push (baseline: test exit 0, 0 failing lines; build exit 0)
+- 2026-12-26 tiny done: 1 files (and 1 test files), 42 lines, 4.3 min (first commit after 3.3 min), tests pass, owner questions before the first edit 0, what people enter: kept, slop: clean
 
 ## Problems
 

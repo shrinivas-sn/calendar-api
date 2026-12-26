@@ -14,22 +14,22 @@
     "result": null
   },
   "job": {
-    "kind": "change",
-    "reason": "go ahead with the caching fix and slow API fix",
-    "start": "7867b3bbf84163e67d0b63dbd2632e2ea126fa65",
-    "at": "2026-12-25T18:24:31.872Z",
+    "kind": "fix",
+    "reason": "then don't wait for my for the fix and wait local if all good then push",
+    "start": "79ed60411cf43fb0fa774a8ab68ea5ead6a5b455",
+    "at": "2026-12-26T12:31:13.395Z",
     "plan_at_start": "59bcdbefd6e5adad82a27ad8a5df03809c40af2429b98485dacfe1162797d276"
   },
   "tiny_commands": {
-    "test": "npm test",
+    "test": "npm test && npm --prefix frontend test",
     "build": "npm --prefix frontend run build"
   },
   "tiny": {
-    "at": "2026-12-25T18:24:12.287Z",
-    "start": "7867b3bbf84163e67d0b63dbd2632e2ea126fa65",
-    "kind": "change",
+    "at": "2026-12-26T12:29:39.265Z",
+    "start": "79ed60411cf43fb0fa774a8ab68ea5ead6a5b455",
+    "kind": "fix",
     "commands": {
-      "test": "npm test",
+      "test": "npm test && npm --prefix frontend test",
       "build": "npm --prefix frontend run build"
     },
     "baseline": {
@@ -43,13 +43,13 @@
       }
     },
     "done": {
-      "at": "2026-12-25T18:26:37.721Z",
+      "at": "2026-12-26T12:33:55.052Z",
       "files": 1,
       "test_files": 1,
-      "lines": 4,
-      "test_lines": 2,
-      "minutes": 2.4,
-      "first_commit_minutes": 1.8,
+      "lines": 42,
+      "test_lines": 42,
+      "minutes": 4.3,
+      "first_commit_minutes": 3.3,
       "questions": 0,
       "tests": "pass",
       "input": "kept",
