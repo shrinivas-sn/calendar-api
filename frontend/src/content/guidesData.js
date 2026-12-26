@@ -18,7 +18,7 @@ export const CALENDAR_GUIDES = [
         heading: "Quick answer: what GH and RH mean",
         content: `On an Indian holiday list, **GH** means **Gazetted Holiday** and **RH** means **Restricted Holiday**. Government lists often mark them with a "G" or an "R" next to the date.
 
-- **GH (Gazetted Holiday)**: the office, court or bank is closed, and every employee gets the day off.
+- **GH (Gazetted Holiday)**: government offices are closed, and every employee there gets the day off. Banks follow RBI's own holiday list, which differs.
 - **RH (Restricted Holiday)**: an optional day. The office stays open; only the employees who pick that day take it off. For 2026, Central Government staff in Delhi/New Delhi may pick any two RH days from the DoPT list (DoPT O.M. F.No. 12/2/2023-JCA, 3 July 2025).
 
 The Calendar API marks every holiday as \`gazetted_holiday\` or \`restricted_holiday\`. Its 2026 data for 37 jurisdictions holds 843 gazetted and 698 restricted entries.`
@@ -35,7 +35,7 @@ The Calendar API marks every holiday as \`gazetted_holiday\` or \`restricted_hol
         heading: "2. Gazetted Holidays vs. Restricted Holidays (RH)",
         content: `Understanding the operational difference is critical when building payroll, attendance, and SLA engines:
 
-- **Gazetted Holidays (GH)**: Mandatory non-working days for government offices, courts, and banks in the specified jurisdiction. All employees receive paid time off by default.
+- **Gazetted Holidays (GH)**: Mandatory non-working days for government offices in the specified jurisdiction (bank holidays follow RBI's own list). All employees receive paid time off by default.
 - **Restricted Holidays (RH / Optional Holidays)**: A curated list of cultural, regional, or religious observances. Employees are typically entitled to pick 2 or 3 optional days per calendar year from this approved list. They are not automatic enterprise closures.
 
 The Calendar API tags every holiday record with a \`type\` field (\`"gazetted_holiday"\`, \`"restricted_holiday"\`, or \`"observance"\`), allowing automated systems to filter out optional leaves from enterprise calendar schedules.`
@@ -106,9 +106,10 @@ export async function isWorkday(req, res, next) {
     const response = await fetch(url);
     const result = await response.json();
     
-    if (result.is_holiday) {
+    const holiday = result.data[0].holidays.find((h) => h.type === 'gazetted_holiday');
+    if (holiday) {
       req.isWorkingDay = false;
-      req.holidayDetails = result.holiday;
+      req.holidayDetails = holiday;
     } else {
       req.isWorkingDay = true;
     }
@@ -181,11 +182,11 @@ async function checkDelhiHoliday(dateString) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(\`API returned status \${res.status}\`);
   
-  const data = await res.json();
+  const day = (await res.json()).data[0];
   return {
-    isHoliday: data.is_holiday,
-    name: data.holiday?.name || null,
-    type: data.holiday?.type || null
+    isHoliday: day.is_holiday,
+    name: day.holidays[0]?.name || null,
+    type: day.holidays[0]?.type || null
   };
 }
 
@@ -270,14 +271,12 @@ When scheduling automated loan repayments, salary disbursements, or vendor settl
         content: `Instead of hardcoding Saturday lists, 2nd and 4th Saturdays can be calculated with zero external dependencies:
 - The **2nd Saturday** of any month always falls between calendar dates **8 and 14** inclusive.
 - The **4th Saturday** of any month always falls between calendar dates **22 and 28** inclusive.
-- Any other Saturday (dates 1–7, 15–21, or 29–31) is a working day unless a gazetted NI Act holiday coincides with it.`
+- Any other Saturday (dates 1–7, 15–21, or 29–31) is a working day unless RBI lists it as a bank holiday.`
       },
       {
         heading: "4. Settlement Day Resolver (Node.js / TypeScript)",
-        content: "Production-ready helper that takes a target date and state code, checks both the Calendar API and the Saturday rules, and computes the exact next working banking day:",
-        code: `import fetch from 'node-fetch';
-
-interface BankingDayResult {
+        content: "Production-ready helper that takes a target date and state code, checks RBI's holiday dates and the Saturday rules, and computes the exact next working banking day:",
+        code: `interface BankingDayResult {
   date: string;
   isWorkingBankingDay: boolean;
   reason?: string;
@@ -289,7 +288,7 @@ function isSecondOrFourthSaturday(d: Date): boolean {
   return (dateNum >= 8 && dateNum <= 14) || (dateNum >= 22 && dateNum <= 28);
 }
 
-export async function checkBankingDay(dateStr: string, region: string): Promise<BankingDayResult> {
+export async function checkBankingDay(dateStr: string, rbiHolidays: Set<string>): Promise<BankingDayResult> {
   const d = new Date(dateStr);
   const dayOfWeek = d.getDay();
 
@@ -303,23 +302,20 @@ export async function checkBankingDay(dateStr: string, region: string): Promise<
     return { date: dateStr, isWorkingBankingDay: false, reason: '2nd or 4th Saturday' };
   }
 
-  // Rule 3: Check Central + State NI Act Gazetted Holidays
-  const url = \`https://calendar-api-d7a8.onrender.com/v1/date/is-holiday?country=IN&date=\${dateStr}&region=\${region}\`;
-  const res = await fetch(url);
-  const data = await res.json();
-
-  if (data.is_holiday && data.holiday.type === 'gazetted_holiday') {
-    return { date: dateStr, isWorkingBankingDay: false, reason: data.holiday.name };
+  // Rule 3: RBI's bank holidays. The Calendar API lists office holidays, which differ,
+  // so fill this set with your RBI regional office's dates from rbi.org.in.
+  if (rbiHolidays.has(dateStr)) {
+    return { date: dateStr, isWorkingBankingDay: false, reason: 'RBI bank holiday' };
   }
 
   return { date: dateStr, isWorkingBankingDay: true };
 }
 
-export async function getNextBankingDay(startDateStr: string, region: string): Promise<string> {
+export async function getNextBankingDay(startDateStr: string, rbiHolidays: Set<string>): Promise<string> {
   let curr = new Date(startDateStr);
   while (true) {
     const iso = curr.toISOString().split('T')[0];
-    const check = await checkBankingDay(iso, region);
+    const check = await checkBankingDay(iso, rbiHolidays);
     if (check.isWorkingBankingDay) return iso;
     curr.setDate(curr.getDate() + 1);
   }
