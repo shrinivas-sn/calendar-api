@@ -1,3 +1,4 @@
+import Credit from './components/Credit';
 import RelatedApis from './components/RelatedApis';
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
@@ -38,6 +39,7 @@ export function AppContent() {
       </main>
 
       {/* Shared Footer */}
+      <Credit />
       <RelatedApis />
       <Footer />
     </div>
