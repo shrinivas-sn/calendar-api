@@ -1,3 +1,4 @@
+import RelatedApis from './components/RelatedApis';
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
@@ -37,6 +38,7 @@ export function AppContent() {
       </main>
 
       {/* Shared Footer */}
+      <RelatedApis />
       <Footer />
     </div>
   );

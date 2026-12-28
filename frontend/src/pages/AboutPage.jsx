@@ -168,7 +168,7 @@ export default function AboutPage() {
                     >
                       {p.name}
                     </a>
-                    {` — ${p.oneLiner}`}
+                    {` — ${p.oneLiner}${p.category ? ` (${p.category})` : ''}`}
                   </li>
                 ))}
               </ul>
