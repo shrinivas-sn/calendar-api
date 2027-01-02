@@ -13,7 +13,7 @@ function renderInline(text) {
     }
     if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
       return (
-        <code key={i} className="font-mono text-[0.9em] text-slate-200 bg-slate-900 border border-slate-800 rounded px-1 py-0.5">
+        <code key={i} className="font-mono text-[0.9em] text-slate-200 bg-slate-900 border border-slate-800 rounded px-1 py-0.5 break-words">
           {part.slice(1, -1)}
         </code>
       );

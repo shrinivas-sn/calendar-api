@@ -134,3 +134,13 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Tap targets of at least 24px on phones (WCAG 2.2). :where keeps utility classes in charge. */
+@media (max-width: 640px) {
+  :where(button, select, input:not([type='checkbox'], [type='radio'], [type='range']), nav a, header a) { min-height: 24px; }
+  :where(nav a, header a) { display: inline-flex; align-items: center; }
+}
+
+.related-apis { max-width: 80rem; margin-inline: auto; padding: 0 1rem 1.5rem; }
+@media (min-width: 640px) { .related-apis { padding-inline: 1.5rem; } }
+@media (min-width: 1024px) { .related-apis { padding-inline: 2rem; } }
